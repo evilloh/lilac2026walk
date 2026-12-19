@@ -13,8 +13,9 @@ const chapter: Chapter = {
     'Pokopia',
     'Öoo (a puzzle game everyone should play)',
     'and Roger (a short story point and click game everyone should play)',
+    'Ah, and WoW: forever, i had a whole rant for it and all the back videos were supposed to be wow forever, the ultimate walking simulator.'
   ],
-  video: '/videos/dino.mp4',
+  video: '/videos/dino1.mp4',
   alignment: 'right',
 }
 
