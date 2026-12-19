@@ -20,11 +20,13 @@ function App() {
     'https://drive.google.com/file/d/1hq44_YVjErSwtPmMV3tOgO0iCt_LREcN/preview'
 
   useLayoutEffect(() => {
-    document.body.classList.toggle(
-      'intro-locked',
-      !introComplete && !chapterNavigationUnlocked,
-    )
-    return () => document.body.classList.remove('intro-locked')
+    const shouldLock = !introComplete && !chapterNavigationUnlocked
+    document.body.classList.toggle('intro-locked', shouldLock)
+    document.documentElement.classList.toggle('intro-locked', shouldLock)
+    return () => {
+      document.body.classList.remove('intro-locked')
+      document.documentElement.classList.remove('intro-locked')
+    }
   }, [chapterNavigationUnlocked, introComplete])
 
   useEffect(() => {
@@ -36,6 +38,18 @@ function App() {
 
     window.addEventListener('hashchange', updateNavigationUnlock)
     return () => window.removeEventListener('hashchange', updateNavigationUnlock)
+  }, [])
+
+  useEffect(() => {
+    if (!/^#(chapter-|outro)/.test(window.location.hash)) return
+
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .querySelector(window.location.hash)
+        ?.scrollIntoView({ block: 'start' })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
   }, [])
 
   const toggleVideos = () => {

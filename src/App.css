@@ -18,6 +18,12 @@
   overflow: hidden;
 }
 
+.intro-locked {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 .site-header {
   position: fixed;
   z-index: 10;
@@ -683,9 +689,8 @@
     width: 100%;
     max-height: calc(100svh - 190px);
     margin: auto 0 4vh;
-    overflow-y: auto;
-    overscroll-behavior-y: auto;
-    scrollbar-width: thin;
+    overflow-y: visible;
+    overscroll-behavior-y: contain;
   }
 
   .chapter__kicker {
