@@ -27,9 +27,26 @@ export function ChapterScene({
   const paragraphCount = Math.max(chapter.paragraphs.length, 1)
   const [activeParagraph, setActiveParagraph] = useState(0)
   const [albumProgress, setAlbumProgress] = useState(0)
-  const activeBatch = Math.floor(activeParagraph / 3)
-  const batches = Array.from({ length: Math.ceil(paragraphCount / 3) }, (_, index) =>
-    chapter.paragraphs.slice(index * 3, (index + 1) * 3),
+  const [mobileLayout, setMobileLayout] = useState(() =>
+    window.matchMedia('(max-width: 700px)').matches,
+  )
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 700px)')
+    const updateLayout = () => setMobileLayout(mediaQuery.matches)
+    mediaQuery.addEventListener('change', updateLayout)
+    return () => mediaQuery.removeEventListener('change', updateLayout)
+  }, [])
+
+  const batchSize = mobileLayout ? 1 : 3
+  const activeBatch = Math.floor(activeParagraph / batchSize)
+  const batches = Array.from(
+    { length: Math.ceil(paragraphCount / batchSize) },
+    (_, index) =>
+      chapter.paragraphs.slice(
+        index * batchSize,
+        (index + 1) * batchSize,
+      ),
   )
   const Title = index === 0 ? 'h2' : 'h3'
 
@@ -166,7 +183,7 @@ export function ChapterScene({
               if (!isCurrentBatch && !isPreviousBatch) return null
 
               const visibleParagraphCount = isCurrentBatch
-                ? (activeParagraph % 3) + 1
+                ? (activeParagraph % batchSize) + 1
                 : batch.length
 
               return (
